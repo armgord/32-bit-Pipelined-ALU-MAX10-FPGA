@@ -66,7 +66,7 @@ All inputs and results pass through D flip-flops, so every functional unit sits 
 
 ## Implementation Results
 
-Target: **Intel MAX 10 `10M08DAF484C8GES`**, Quartus Prime 16.1 Lite.
+Target: **Intel MAX 10 `10M08DAF484C8GES`**, Quartus Prime 16.1 Lite. Results come from Quartus compilation and timing analysis; the design has not been run on a physical board.
 
 | Resource | Used |
 |---|---|
@@ -76,7 +76,7 @@ Target: **Intel MAX 10 `10M08DAF484C8GES`**, Quartus Prime 16.1 Lite.
 | Memory bits | 512 |
 | Pins | 167 / 250 (67 %) |
 
-**Timing (TimeQuest, slow 1200 mV model):** Fmax ≈ **36.8 MHz** at 85 °C and ≈ 38.4 MHz at 0 °C. The `.sdc` constrains `clk1` to 100 MHz, which the design does not yet meet; the long path is the 32-bit ripple-carry chain (see *Future Work*).
+**Timing (TimeQuest, slow 1200 mV model):** Fmax ≈ **36.8 MHz** at 85 °C and ≈ 38.4 MHz at 0 °C. The `.sdc` constrains `clk1` to 125 MHz (8 ns), which the design does not yet meet; the long path is the 32-bit ripple-carry chain (see *Future Work*).
 
 ---
 
@@ -92,9 +92,8 @@ Schematic/        Main project: ALU top level (pipemult.bdf) and all submodules
   comparator.vhd    Comparator
   GenMux.vhd        4:1 mux
   SQRT.v, mult.vhd, ram.vhd   Quartus IP cores
-  simulation/       ModelSim scripts and transcripts
+  simulation/       ModelSim scripts
 VHDL/, Verilog/   HDL versions of the base pipelined-multiplier lab
-Solutions/        Course-provided reference archives (.qar)
 ```
 
 The `pipemult` revision is the course's base pipelined-multiplier lab; **`pipemult2`** is the extended ALU described above.
@@ -122,7 +121,7 @@ do Schematic/simulation/modelsim/pipemult2_run_msim_rtl_vhdl.do
 
 ## Future Work
 
-- **Faster adder:** replace the ripple-carry chain with a carry-lookahead or carry-select adder, or pipeline the add across stages, to close timing at 100 MHz.
+- **Faster adder:** replace the ripple-carry chain with a carry-lookahead or carry-select adder, or pipeline the add across stages, to close timing at 125 MHz.
 - **Wider multiplier:** extend the 8×8 multiplier to 32×32 to match the ALU operand width.
 - **Self-checking testbench:** add an HDL testbench with expected-value checks for each unit.
 - **Processor integration:** connect the ALU to a NIOS II soft processor in Platform Designer, as a custom instruction or Avalon-MM peripheral.
@@ -132,6 +131,6 @@ do Schematic/simulation/modelsim/pipemult2_run_msim_rtl_vhdl.do
 ## Acknowledgments
 
 - University of Colorado Boulder, *FPGA Design for Embedded Systems* specialization (Coursera).
-- Base `pipemult` lab files and reference solutions © Intel (formerly Altera), provided as course material.
+- Base `pipemult` lab files © Intel (formerly Altera), provided as course material.
 
 **Author:** Armando Gordillo Ramírez

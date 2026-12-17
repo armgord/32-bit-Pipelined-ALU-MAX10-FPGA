@@ -1,0 +1,8 @@
+db/
+incremental_db/
+greybox_tmp/
+rtl_work/
+*.wlf
+*.qws
+*.bak
+*.bak1
