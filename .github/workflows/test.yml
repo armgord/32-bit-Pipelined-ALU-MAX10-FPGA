@@ -1,0 +1,14 @@
+name: adder-testbench
+on: [push, pull_request]
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ghdl
+      - run: |
+          cd Schematic
+          ghdl -a Add32.vhd tb/tb_add32.vhd
+          ghdl -e tb_add32
+          ghdl -r tb_add32 --assert-level=error | tee result.txt
+          grep -q "PASS" result.txt
